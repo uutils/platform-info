@@ -125,6 +125,7 @@ impl Debug for UTSName {
             .field("machine", &oss_from_cstr(&self.0.machine));
         // The domainname field is not part of the POSIX standard but a GNU extension. Therefore
         // BSD-like platforms and solaris/illumos are missing the domainname field.
+        // It is also not enabled on GNU/Hurd.
         #[cfg(not(any(
             target_vendor = "apple",
             target_os = "aix",
@@ -134,7 +135,8 @@ impl Debug for UTSName {
             target_os = "freebsd",
             target_os = "openbsd",
             target_os = "netbsd",
-            target_os = "haiku"
+            target_os = "haiku",
+            target_os = "hurd",
         )))]
         {
             debug_struct = debug_struct.field("domainname", &oss_from_cstr(&self.0.domainname));
@@ -162,6 +164,7 @@ impl PartialEq for UTSName {
             );
         // The domainname field is not part of the POSIX standard but a GNU extension. Therefore
         // BSD-like platforms and solaris/illumos are missing the domainname field.
+        // It is also not enabled on GNU/Hurd.
         #[cfg(not(any(
             target_vendor = "apple",
             target_os = "aix",
@@ -171,7 +174,8 @@ impl PartialEq for UTSName {
             target_os = "freebsd",
             target_os = "openbsd",
             target_os = "netbsd",
-            target_os = "haiku"
+            target_os = "haiku",
+            target_os = "hurd",
         )))]
         {
             equal = equal && (self.0.domainname == other.0.domainname);
